@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emoji-svc-deploy
+  labels:
+    component: backend
+    tier: microservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: emoji-backend # Selector estandarizado
+  template:
+    metadata:
+      labels:
+        role: emoji-backend
+        app: emojivoto
+    spec:
+      containers:
+      - name: emoji-svc
+        image: buoyantio/emojivoto-emoji-svc:v11
+        env:
+        - name: GRPC_PORT
+          value: "8080"
+        - name: PROM_PORT
+          value: "8801"
+        ports:
+        - containerPort: 8080
+          name: grpc
+        - containerPort: 8801
+          name: prom

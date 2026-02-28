@@ -1,0 +1,25 @@
+# --- BACKEND: EMOJI SERVICE ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: emoji-svc
+spec:
+  selector:
+    role: emoji-backend
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+---
+# --- BACKEND: VOTING SERVICE ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: voting-svc
+spec:
+  selector:
+    role: voting-backend
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
